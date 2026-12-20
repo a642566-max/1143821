@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="./style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pen</title>
+  </head>
+  <body>
+<!-- 漂浮星星 -->
+<div class="stars" id="stars"></div>
+
+<!-- 導覽列 -->
+<header>
+  <div class="logo">♡ SONG YAXUAN</div>
+
+  <nav>
+    <a href="#home">首頁</a>
+    <a href="#about">個人介紹</a>
+    <a href="#timeline">成長歷程</a>
+    <a href="#music">音樂作品</a>
+    <a href="#variety">綜藝節目</a>
+    <a href="#quiz">小測驗</a>
+  </nav>
+
+  <button id="themeBtn">☾</button>
+</header>
+
+
+<!-- 首頁 -->
+<section class="hero" id="home">
+
+  <div class="hero-content">
+
+    <p class="subtitle">
+      WELCOME TO MY LITTLE WORLD
+    </p>
+
+    <h1>
+      SONG<br>
+      <span>YA XUAN</span>
+    </h1>
+
+    <p>一個用歌聲點亮世界的男孩 ✦</p>
+
+    <a href="#about" class="main-btn">
+      探索宋亞軒 ♡
+    </a>
+
+  </div>
+
+  <div class="hero-decoration">
+    ✧ ♡ ✦
+  </div>
+
+</section>
+
+
+<!-- 個人介紹 -->
+<section id="about" class="section">
+
+  <p class="tag">01 — ABOUT HIM</p>
+
+  <h2>認識宋亞軒 ♡</h2>
+
+  <p class="description">
+    每一個閃閃發光的人，都有屬於自己的故事。
+  </p>
+
+  <div class="profile-grid">
+
+    <div class="profile-card">
+      <span>🎂</span>
+      <h3>出生日期</h3>
+      <p>2004 / 03 / 04</p>
+    </div>
+
+    <div class="profile-card">
+      <span>📍</span>
+      <h3>出生地</h3>
+      <p>山東省濱州市博興縣</p>
+    </div>
+
+    <div class="profile-card">
+      <span>♓</span>
+      <h3>星座</h3>
+      <p>雙魚座</p>
+    </div>
+
+    <div class="profile-card">
+      <span>🎤</span>
+      <h3>職業</h3>
+      <p>歌手、演員</p>
+    </div>
+
+    <div class="profile-card">
+      <span>🌟</span>
+      <h3>所屬團體</h3>
+      <p>時代少年團 TNT</p>
+    </div>
+
+    <div class="profile-card">
+      <span>🐚</span>
+      <h3>粉絲名稱</h3>
+      <p>小海螺</p>
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- 成長歷程 -->
+<section id="timeline" class="section blue-section">
+
+  <p class="tag">02 — HIS JOURNEY</p>
+
+  <h2>成長歷程 ✦</h2>
+
+  <p class="description">
+    從初次登台，到成為閃耀的舞台明星。
+  </p>
+
+  <div class="timeline">
+
+    <div class="time-item">
+      <span>2004</span>
+      <div>
+        <h3>初來到這個世界</h3>
+        <p>3月4日，宋亞軒出生於山東省。</p>
+      </div>
+    </div>
+
+    <div class="time-item">
+      <span>2016</span>
+      <div>
+        <h3>音樂夢想的開始</h3>
+        <p>參加《音樂大師課第二季》，同年加入TF家族。</p>
+      </div>
+    </div>
+
+    <div class="time-item">
+      <span>2018</span>
+      <div>
+        <h3>第一次正式出道</h3>
+        <p>以台風少年團成員身分出道。</p>
+      </div>
+    </div>
+
+    <div class="time-item">
+      <span>2019</span>
+      <div>
+        <h3>時代少年團成立</h3>
+        <p>成為時代少年團七位成員之一。</p>
+      </div>
+    </div>
+
+    <div class="time-item">
+      <span>2023</span>
+      <div>
+        <h3>個人音樂作品</h3>
+        <p>推出個人單曲《5:23PM》。</p>
+      </div>
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- 音樂收藏館 -->
+<section id="music" class="section">
+
+  <p class="tag">03 — MUSIC WORLD</p>
+
+  <h2>SONG YAXUAN'S MUSIC WORLD 🎵</h2>
+
+  <p class="description">
+    用歌聲收藏每一個閃閃發光的瞬間。
+  </p>
+
+  <div class="music-tabs">
+
+    <button class="tab active"
+      onclick="showMusic('solo',this)">
+      🎧 個人作品
+    </button>
+
+    <button class="tab"
+      onclick="showMusic('cover',this)">
+      💙 經典翻唱與改編舞台
+    </button>
+
+    <button class="tab"
+      onclick="showMusic('duet',this)">
+      🤝 合作舞台
+    </button>
+
+    <button class="tab"
+      onclick="showMusic('stage',this)">
+      ✨ 代表舞台
+    </button>
+
+  </div>
+
+  <div class="music-player">
+
+    <div class="player-icon">🎵</div>
+
+    <h3 id="playingTitle">
+      歡迎來到宋亞軒的音樂世界
+    </h3>
+
+    <p id="playingDescription">
+      選擇一首喜歡的歌曲，開始聆聽吧！
+    </p>
+
+    <div class="video-container">
+
+      <iframe
+        id="musicFrame"
+        src="https://www.youtube-nocookie.com/embed/WwkKU5hw_CI"
+        title="宋亞軒音樂播放"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        allowfullscreen>
+      </iframe>
+
+    </div>
+
+    <p class="player-note">
+      ♡ 點擊歌曲卡片，即可探索更多音樂 ♡
+    </p>
+
+  </div>
+
+  <div id="musicContent" class="music-grid"></div>
+
+</section>
+
+
+<!-- 全新綜藝節目集結區 -->
+<section id="variety" class="section blue-section">
+
+  <p class="tag">04 — VARIETY SHOW</p>
+
+  <h2>宋亞軒的綜藝節目集結區 📺</h2>
+
+  <p class="description">
+    不只有舞台上的閃耀時刻，
+    也收藏每一個有趣又可愛的綜藝瞬間。
+  </p>
+
+  <div class="variety-intro">
+
+    <span>🎬</span>
+
+    <p>
+      從音樂節目到戶外真人秀，
+      一起探索宋亞軒在不同節目中的精彩表現吧！
+    </p>
+
+  </div>
+
+
+  <!-- 節目卡片 -->
+  <div class="variety-grid" id="varietyGrid"></div>
+
+
+  <p class="variety-footer">
+    ✦ 每一個舞台之外，都有值得收藏的回憶 ✦
+  </p>
+
+</section>
+
+
+<!-- 隨機小知識 -->
+<section class="section fun-section">
+
+  <p class="tag">05 — LITTLE FACTS</p>
+
+  <h2>關於他的小秘密 ♡</h2>
+
+  <div class="fact-box">
+
+    <p id="factText">
+      點擊按鈕，解鎖宋亞軒的小知識！
+    </p>
+
+    <button class="main-btn" onclick="randomFact()">
+      解鎖小知識 ✨
+    </button>
+
+  </div>
+
+
+  <!-- 小測驗 -->
+  <h2 id="quiz">小海螺知識挑戰賽 🐚</h2>
+
+  <p class="description">
+    五道題目，測試你對宋亞軒的了解程度！
+  </p>
+
+  <div class="quiz-box">
+
+    <p id="questionNumber">
+      QUESTION 1 / 5
+    </p>
+
+    <h3 id="questionText">
+      準備好接受挑戰了嗎？
+    </h3>
+
+    <div id="quizOptions"></div>
+
+    <p id="quizFeedback"></p>
+
+    <button
+      id="nextQuestion"
+      class="main-btn"
+      onclick="nextQuestion()"
+      style="display:none">
+
+      下一題 →
+
+    </button>
+
+    <div id="quizResult"></div>
+
+  </div>
+
+</section>
+
+
+<!-- 頁尾 -->
+<footer>
+
+  <h2>THANK YOU FOR VISITING ♡</h2>
+
+  <p>願每一份熱愛，都能被溫柔以待。</p>
+
+  <p>SONG YAXUAN FAN WEBSITE © 2026</p>
+
+</footer>
+    <script src="./script.js"></script>
+  </body>
+</html>

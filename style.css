@@ -1,0 +1,805 @@
+html {
+  height: 100%;
+  background: 50% 50% no-repeat
+    url('data:image/svg+xml,<svg viewBox="-20 -5 60 40" width="140" xmlns="http://www.w3.org/2000/svg" opacity="0.2"><path d="M1 8l11-7 11 7v8l-11 7-11-7zm0 0l11 8 11-8m0 8L12 8 1 16M12 1v7m0 8v7" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2"/><text x="-12" y="32" font-size="5" font-family="monospace" fill="currentColor">Built on CodePen</text></svg>');
+}
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap');
+
+:root {
+  --blue: #a9d9f5;
+  --deep: #4e91bd;
+  --light: #eff9ff;
+  --white: #ffffff;
+  --text: #42677f;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Noto Sans TC', sans-serif;
+  background: #f8fcff;
+  color: var(--text);
+  transition: .4s;
+}
+
+
+/* 導覽列 */
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 17px 6%;
+  background: rgba(255,255,255,.92);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 3px 15px #8bbbd522;
+}
+
+.logo {
+  font-weight: 900;
+  color: var(--deep);
+  letter-spacing: 2px;
+}
+
+nav {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+nav a {
+  text-decoration: none;
+  color: var(--text);
+  font-size: 13px;
+  transition: .3s;
+}
+
+nav a:hover {
+  color: #75b9e8;
+}
+
+button {
+  cursor: pointer;
+  font-family: inherit;
+}
+
+#themeBtn {
+  border: none;
+  background: var(--light);
+  border-radius: 50%;
+  padding: 10px;
+}
+
+
+/* 首頁 */
+
+.hero {
+  min-height: 580px;
+  background: linear-gradient(
+    135deg,
+    #d8f0ff,
+    #a6d8f4,
+    #edf7ff
+  );
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-content {
+  animation: appear 1.2s ease;
+}
+
+.subtitle,
+.tag {
+  letter-spacing: 4px;
+  font-size: 12px;
+  color: #70a9ce;
+  font-weight: bold;
+}
+
+.hero h1 {
+  font-size: clamp(60px,12vw,110px);
+  line-height: 1.05;
+  color: #fff;
+  text-shadow: 3px 5px 15px #649dc855;
+  margin: 25px 0;
+}
+
+.hero h1 span {
+  color: #528db8;
+}
+
+.hero-content > p:not(.subtitle) {
+  margin-bottom: 30px;
+}
+
+.hero-decoration {
+  position: absolute;
+  font-size: 50px;
+  color: white;
+  top: 15%;
+  right: 12%;
+  animation: float 3s infinite ease-in-out;
+}
+
+
+/* 按鈕 */
+
+.main-btn {
+  display: inline-block;
+  background: #70b5e5;
+  color: white;
+  padding: 13px 28px;
+  border: none;
+  border-radius: 30px;
+  text-decoration: none;
+  transition: .3s;
+  box-shadow: 0 5px 15px #70b5e555;
+}
+
+.main-btn:hover {
+  transform: translateY(-5px);
+  background: #4d94c7;
+}
+
+
+/* 區塊 */
+
+.section {
+  padding: 90px 10%;
+  text-align: center;
+}
+
+.section h2 {
+  font-size: 32px;
+  margin: 15px 0;
+}
+
+.description {
+  color: #91aebe;
+  margin-bottom: 40px;
+  font-size: 14px;
+}
+
+.blue-section {
+  background: #eaf6ff;
+}
+
+
+/* 個人介紹 */
+
+.profile-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 20px;
+  margin-top: 40px;
+}
+
+.profile-card {
+  background: white;
+  border-radius: 20px;
+  padding: 30px 15px;
+  box-shadow: 0 5px 25px #83b8d51c;
+  transition: .3s;
+}
+
+.profile-card:hover {
+  transform: translateY(-9px);
+}
+
+.profile-card span {
+  font-size: 35px;
+}
+
+.profile-card h3 {
+  margin: 12px 0;
+  font-size: 16px;
+}
+
+.profile-card p {
+  font-size: 13px;
+  color: #91aebe;
+}
+
+
+/* 時間軸 */
+
+.timeline {
+  max-width: 650px;
+  margin: 50px auto 0;
+  text-align: left;
+}
+
+.time-item {
+  display: flex;
+  gap: 25px;
+  padding: 25px;
+  border-left: 3px solid #91c9ec;
+  position: relative;
+}
+
+.time-item::before {
+  content: "✦";
+  position: absolute;
+  left: -10px;
+  top: 25px;
+  color: #529ed0;
+}
+
+.time-item span {
+  color: #539bc9;
+  font-size: 22px;
+  font-weight: bold;
+  min-width: 65px;
+}
+
+.time-item h3 {
+  margin-bottom: 8px;
+}
+
+.time-item p {
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+
+/* 音樂分類 */
+
+.music-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 35px 0;
+}
+
+.music-tabs .tab {
+  padding: 12px 23px;
+  border: 1px solid #a6d4f0;
+  background: white;
+  color: #528db8;
+  border-radius: 30px;
+  transition: .3s;
+  font-size: 14px;
+}
+
+.music-tabs .tab:hover {
+  transform: translateY(-4px);
+  background: #eaf6ff;
+}
+
+.music-tabs .tab.active {
+  background: #76b8e3;
+  color: white;
+}
+
+
+/* 播放器 */
+
+.music-player {
+  max-width: 750px;
+  margin: 40px auto;
+  padding: 35px;
+  background: linear-gradient(
+    135deg,
+    #eaf7ff,
+    #d2edff
+  );
+  border-radius: 28px;
+  box-shadow: 0 8px 25px #83b8d533;
+}
+
+.player-icon {
+  font-size: 45px;
+  margin-bottom: 15px;
+  animation: float 3s infinite ease-in-out;
+}
+
+.music-player h3 {
+  color: #528db8;
+  font-size: 22px;
+  margin-bottom: 10px;
+}
+
+.music-player p {
+  color: #799db5;
+  font-size: 13px;
+}
+
+.video-container {
+  position: relative;
+  width: 100%;
+  padding-bottom: 56.25%;
+  margin-top: 25px;
+  overflow: hidden;
+  border-radius: 18px;
+}
+
+.video-container iframe {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  border: none;
+}
+
+.player-note {
+  margin-top: 20px;
+}
+
+
+/* 音樂卡片 */
+
+.music-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 22px;
+  margin-top: 35px;
+}
+
+.music-card {
+  background: white;
+  border-radius: 22px;
+  padding: 28px 18px;
+  box-shadow: 0 5px 20px #8bbbd522;
+  transition: .3s;
+  border: 2px solid transparent;
+}
+
+.music-card:hover {
+  transform: translateY(-8px);
+  border-color: #a6d8f4;
+}
+
+.music-card .note {
+  font-size: 40px;
+}
+
+.music-card h3 {
+  color: #528db8;
+  margin: 12px 0;
+}
+
+.music-card p {
+  color: #91aebe;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.listen-btn {
+  margin-top: 18px;
+  padding: 10px 23px;
+  border-radius: 25px;
+  background: #8cc8ed;
+  color: white;
+  border: none;
+}
+
+.duet-label {
+  display: inline-block;
+  background: #e4f4ff;
+  color: #559ac6;
+  padding: 5px 13px;
+  border-radius: 20px;
+  font-size: 11px;
+}
+
+
+/* =================================
+   綜藝節目集結區
+================================= */
+
+.variety-intro {
+  max-width: 650px;
+  margin: 0 auto 40px;
+  padding: 22px;
+  background: rgba(255,255,255,.75);
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  text-align: left;
+}
+
+.variety-intro span {
+  font-size: 40px;
+}
+
+.variety-intro p {
+  font-size: 14px;
+  line-height: 1.9;
+  color: #648eaa;
+}
+
+
+/* 節目卡片排版 */
+
+.variety-grid {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 25px;
+  max-width: 1050px;
+  margin: auto;
+}
+
+
+/* 單張節目卡片 */
+
+.variety-card {
+  background: white;
+  border-radius: 25px;
+  padding: 30px;
+  text-align: left;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 5px 25px #83b8d522;
+  transition: .35s;
+  border: 2px solid transparent;
+}
+
+.variety-card:hover {
+  transform: translateY(-8px);
+  border-color: #a6d8f4;
+  box-shadow: 0 12px 30px #83b8d555;
+}
+
+
+/* 卡片背景裝飾 */
+
+.variety-card::after {
+  content: "✦";
+  position: absolute;
+  right: 20px;
+  top: 10px;
+  font-size: 75px;
+  color: #eaf6ff;
+  z-index: 0;
+}
+
+.variety-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+
+/* 節目圖示 */
+
+.variety-icon {
+  width: 65px;
+  height: 65px;
+  background: linear-gradient(
+    135deg,
+    #dff2ff,
+    #a9d9f5
+  );
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 33px;
+  margin-bottom: 20px;
+}
+
+
+/* 年份標籤 */
+
+.variety-year {
+  display: inline-block;
+  background: #eaf6ff;
+  color: #5799c4;
+  padding: 6px 15px;
+  border-radius: 20px;
+  font-size: 12px;
+  margin-bottom: 13px;
+}
+
+
+/* 節目文字 */
+
+.variety-card h3 {
+  color: #528db8;
+  font-size: 20px;
+  margin-bottom: 12px;
+}
+
+.variety-type {
+  color: #76b6df;
+  font-size: 13px;
+  font-weight: bold;
+  margin-bottom: 12px;
+}
+
+.variety-description {
+  color: #91aebe;
+  font-size: 13px;
+  line-height: 1.9;
+  min-height: 55px;
+}
+
+
+/* 節目探索按鈕 */
+
+.variety-btn {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 10px 22px;
+  background: #8cc8ed;
+  color: white;
+  text-decoration: none;
+  border-radius: 25px;
+  font-size: 13px;
+  transition: .3s;
+}
+
+.variety-btn:hover {
+  background: #579fce;
+  transform: scale(1.05);
+}
+
+.variety-footer {
+  margin-top: 40px;
+  color: #79aacb;
+  font-size: 13px;
+  letter-spacing: 2px;
+}
+
+
+/* 小知識 */
+
+.fact-box,
+.quiz-box {
+  max-width: 550px;
+  margin: 30px auto 70px;
+  padding: 35px;
+  background: #eaf6ff;
+  border-radius: 25px;
+}
+
+#factText {
+  font-size: 17px;
+  margin-bottom: 25px;
+  line-height: 1.8;
+}
+
+
+/* 小測驗 */
+
+#questionNumber {
+  color: #77b6df;
+  letter-spacing: 3px;
+  font-size: 12px;
+  font-weight: bold;
+  margin-bottom: 25px;
+}
+
+#questionText {
+  font-size: 19px;
+  line-height: 1.8;
+  margin-bottom: 25px;
+  color: #528db8;
+}
+
+#quizOptions button {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  margin: 12px 0;
+  border: 1px solid #b4d9f0;
+  border-radius: 25px;
+  background: white;
+  color: #42677f;
+  transition: .3s;
+}
+
+#quizOptions button:hover:not(:disabled) {
+  background: #d5edff;
+  transform: translateY(-3px);
+}
+
+#quizOptions button:disabled {
+  cursor: default;
+}
+
+#quizFeedback {
+  margin: 25px 0;
+  line-height: 1.8;
+  font-size: 14px;
+}
+
+.score-number {
+  font-size: 55px;
+  font-weight: 900;
+  color: #70b5e5;
+  margin: 20px;
+}
+
+
+/* 頁尾 */
+
+footer {
+  text-align: center;
+  padding: 55px 20px;
+  background: #a9d9f5;
+  color: white;
+  line-height: 2.2;
+}
+
+
+/* 漂浮星星 */
+
+.stars {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 50;
+}
+
+.star {
+  position: absolute;
+  color: #85c5ed;
+  animation: float 4s infinite ease-in-out;
+}
+
+
+/* 深色模式 */
+
+body.dark {
+  background: #1b2b40;
+  color: #e3f2ff;
+}
+
+body.dark header,
+body.dark .profile-card,
+body.dark .variety-card,
+body.dark .music-card {
+  background: #293e56;
+  color: white;
+}
+
+body.dark .blue-section,
+body.dark .fact-box,
+body.dark .quiz-box {
+  background: #243850;
+}
+
+body.dark nav a {
+  color: white;
+}
+
+body.dark .music-player {
+  background: #293e56;
+}
+
+body.dark .music-card h3,
+body.dark .music-player h3,
+body.dark .variety-card h3 {
+  color: #a9d9f5;
+}
+
+body.dark .music-tabs .tab {
+  background: #293e56;
+  color: white;
+}
+
+body.dark .music-tabs .tab.active {
+  background: #579fce;
+}
+
+body.dark .variety-intro {
+  background: #293e56;
+}
+
+body.dark .variety-intro p {
+  color: #c2d9eb;
+}
+
+body.dark .variety-description {
+  color: #c0d5e5;
+}
+
+body.dark #questionText {
+  color: #a9d9f5;
+}
+
+body.dark #quizOptions button {
+  background: #293e56;
+  color: white;
+}
+
+
+/* 動畫 */
+
+@keyframes float {
+  0%,100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-15px);
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* 平板 */
+
+@media(max-width:750px) {
+
+  header {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  nav {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .profile-grid,
+  .music-grid {
+    grid-template-columns: repeat(2,1fr);
+  }
+
+  .section {
+    padding: 65px 6%;
+  }
+
+}
+
+
+/* 手機 */
+
+@media(max-width:500px) {
+
+  .profile-grid,
+  .music-grid,
+  .variety-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .music-player {
+    padding: 20px;
+  }
+
+  .music-tabs .tab {
+    font-size: 12px;
+    padding: 10px 15px;
+  }
+
+  .variety-card {
+    padding: 25px;
+  }
+
+  .variety-intro {
+    flex-direction: column;
+    text-align: center;
+  }
+
+}
